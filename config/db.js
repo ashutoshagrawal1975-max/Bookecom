@@ -1,4 +1,10 @@
 const mongoose = require("mongoose");
+const dns = require("dns");
+
+dns.setServers((process.env.MONGO_DNS_SERVERS || "1.1.1.1,8.8.8.8")
+    .split(",")
+    .map(server => server.trim())
+    .filter(Boolean));
 
 const connectDB = async () => {
     try {
@@ -9,7 +15,7 @@ const connectDB = async () => {
     } catch (error) {
         console.log(" MongoDB Connection Failed");
         console.log(error.message);
-        process.exit(1);
+        throw error;
     }
 };
 
